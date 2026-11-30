@@ -2833,7 +2833,11 @@ if(localStorage.getItem('liteMode')==='1')document.documentElement.classList.add
     margin-top: 18px;
   }
   .lib-tile {
-    aspect-ratio: 1 / 0.60; border-radius: var(--r-tile); cursor: pointer;
+    /* min-height, not aspect-ratio: on a grid item the ratio resolves the
+       WIDTH from the height, so once the icon and two labels forced ~92px of
+       height the tile demanded 153px of width and widened its own track past
+       the container. At 320px that overflowed the page by 14px. */
+    min-height: 104px; border-radius: var(--r-tile); cursor: pointer;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
     background: var(--card);
     border: 1px solid var(--rim);
