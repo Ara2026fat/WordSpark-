@@ -24,7 +24,10 @@
     :root:not([data-theme="dark"]) {
       --bg:#F6F8FC; --card:#EEF2F8; --rim:#D4DCE8; --track:rgba(30,41,59,.13);
       --white:#1A2333; --soft:#334155; --muted:#5F6B80;
-      --gold:#E0A800; --prog:#8A5F06; --teal:#0E9F8A; --rose:#B4123A;
+      /* Text-safe values: #E0A800 measured 1.91:1 and #0E9F8A 2.95:1 on the
+         light surfaces, so the gold numbers on this dashboard were unreadable
+         on any teacher's phone set to light. */
+      --gold:#7A5400; --prog:#7A5400; --teal:#0A6558; --rose:#AD1F3B;
     }
   }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }

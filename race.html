@@ -147,8 +147,8 @@ body {
 .lane.me .nm { color:var(--gold); }
 .lane:hover { z-index:3; }
 .lane:hover .rail { outline:2px solid var(--gold); outline-offset:2px; }
-.lane.zero .val { color:var(--muted); }
-.lane.zero .ava { opacity:.5; }
+/* The dimming that used to live here faded out the child who did nothing,
+   on a wall, in front of their classmates. Removed on purpose. */
 
 /* ── panel ──────────────────────────────────────────────────────────── */
 .panel {
@@ -596,8 +596,9 @@ function renderTiles(all) {
   var weekly = MODE === 'week';
   el('tClass').textContent = weekly ? (s.class_week || 0) : (s.class_done || 0);
   el('tClassL').textContent = weekly ? 'أنجزه الصفّ هذا الأسبوع' : 'أنجزه الصفّ معًا';
-  el('tMoving').textContent = all.filter(function (r) { return r.week > 0; }).length +
-                              '/' + (all.length || 0);
+  // Was "3/12", which told the room how many children did nothing this week.
+  // The count of those who moved says everything useful and marks no one.
+  el('tMoving').textContent = all.filter(function (r) { return r.week > 0; }).length;
   var star = all.slice().sort(function (a, b) { return b.week - a.week; })[0];
   el('tStar').textContent = star && star.week > 0 ? avatarFor(star.alias) + ' ' + star.alias : '—';
   el('tMedian').textContent = (s.median_pct || 0) + '%';
